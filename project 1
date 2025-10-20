@@ -1,0 +1,40 @@
+	#include <stdio.h>
+
+int fase1() {
+    printf("Você está na fase 1. Escolha (1) direita ou (2) esquerda: ");
+    int escolha;
+    scanf("%d", &escolha);
+    if (escolha == 1) {
+        printf("Você avançou para a fase 2!\n");
+        return 1;  // sucesso
+    } else if (escolha == 2){
+        printf("Você caiu em uma armadilha! Fim de jogo.\n");
+        return 0;  // falha
+    }
+    else
+    {
+    	printf("comando inválido");
+	}
+}
+
+int fase2() {
+    printf("Fase 2! Escolha (1) lutar ou (2) fugir: ");
+    int escolha;
+    scanf("%d", &escolha);
+    if (escolha == 1) {
+        printf("Você venceu a batalha e terminou o jogo!\n");
+        return 1;
+    } else {
+        printf("Você fugiu e perdeu o jogo.\n");
+        return 0;
+    }
+}
+
+int main() {
+    if (fase1()) {
+        fase2();
+    } else {
+        printf("Tente novamente!\n");
+    }
+    return 0;
+}
